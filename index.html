@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="EcoFlux - Smart clean energy solutions for businesses. Power a cleaner tomorrow with sustainable energy technology.">
+    <title>EcoFlux | Powering a Cleaner Tomorrow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="loading">
+    <!-- Noise/Grain Texture Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-wrapper">
+        <div class="cursor" id="cursor"></div>
+        <div class="cursor-follower" id="cursorFollower"></div>
+        <div class="cursor-text" id="cursorText"></div>
+    </div>
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <span class="loader-icon">⚡</span>
+                <span class="loader-text">EcoFlux</span>
+            </div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+            <div class="loader-percentage">0%</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="logo magnetic" data-strength="25">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">EcoFlux</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#solutions" class="magnetic" data-strength="15">Solutions</a></li>
+                <li><a href="#how-it-works" class="magnetic" data-strength="15">How It Works</a></li>
+                <li><a href="#impact" class="magnetic" data-strength="15">Impact</a></li>
+                <li><a href="#use-cases" class="magnetic" data-strength="15">Use Cases</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta magnetic" data-strength="20">Get Started</a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <!-- Full-screen Video Background -->
+        <div class="hero-video-bg">
+            <video autoplay muted loop playsinline id="heroVideoBg">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-wind-farm-4142-large.mp4"
+                    type="video/mp4">
+            </video>
+            <div class="video-color-overlay"></div>
+        </div>
+
+        <!-- Morphing Blob Background -->
+        <div class="blob-container">
+            <div class="morphing-blob blob-1"></div>
+            <div class="morphing-blob blob-2"></div>
+            <div class="morphing-blob blob-3"></div>
+        </div>
+
+        <!-- Particle Field -->
+        <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+        <!-- Energy Grid Lines -->
+        <div class="energy-grid">
+            <div class="grid-line horizontal" style="--delay: 0"></div>
+            <div class="grid-line horizontal" style="--delay: 1"></div>
+            <div class="grid-line horizontal" style="--delay: 2"></div>
+            <div class="grid-line vertical" style="--delay: 0.5"></div>
+            <div class="grid-line vertical" style="--delay: 1.5"></div>
+            <div class="grid-line vertical" style="--delay: 2.5"></div>
+        </div>
+
+        <!-- Floating Video Card -->
+        <div class="hero-video-card" id="heroVideoCard">
+            <div class="video-card-inner">
+                <video autoplay muted loop playsinline class="card-video">
+                    <source
+                        src="https://assets.mixkit.co/videos/preview/mixkit-wind-turbines-on-a-cloudy-day-2893-large.mp4"
+                        type="video/mp4">
+                </video>
+                <div class="video-card-overlay"></div>
+                <div class="video-card-border"></div>
+            </div>
+            <div class="video-card-glow"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-badge split-text-reveal">
+                <span class="badge-dot"></span>
+                <span class="badge-text">Leading Clean Energy Innovation</span>
+            </div>
+
+            <h1 class="hero-title">
+                <div class="title-line-wrapper">
+                    <span class="title-line split-chars" data-delay="0">Powering a</span>
+                </div>
+                <div class="title-line-wrapper">
+                    <span class="title-line gradient-text split-chars" data-delay="0.1">Cleaner Tomorrow.</span>
+                </div>
+            </h1>
+
+            <p class="hero-description text-reveal" data-delay="0.4">
+                <span class="typewriter">Smart, sustainable energy solutions.</span><br>
+                Designed for <span class="highlight-text">forward-thinking businesses</span>.
+                Harness the power of nature with <span class="underline-reveal">cutting-edge technology</span>.
+            </p>
+
+            <div class="hero-cta-group stagger-reveal" data-delay="0.6">
+                <a href="#contact" class="btn btn-primary btn-elastic glow-btn magnetic" data-strength="30"
+                    data-cursor-text="Get Started">
+                    <span class="btn-text">Power the Future</span>
+                    <span class="btn-bg"></span>
+                    <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+                <a href="#how-it-works" class="btn btn-secondary btn-elastic magnetic" data-strength="30"
+                    data-cursor-text="Explore">
+                    <span class="btn-text">Learn More</span>
+                    <span class="btn-border"></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="floating-elements">
+            <div class="floating-orb orb-1" data-parallax="0.05"></div>
+            <div class="floating-orb orb-2" data-parallax="0.08"></div>
+            <div class="floating-orb orb-3" data-parallax="0.03"></div>
+            <div class="floating-ring ring-1" data-parallax="0.04"></div>
+            <div class="floating-ring ring-2" data-parallax="0.06"></div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="scroll-line">
+                <div class="scroll-dot"></div>
+            </div>
+            <span class="scroll-text">Scroll</span>
+        </div>
+    </section>
+
+    <!-- Horizontal Scroll Section Divider -->
+    <div class="section-divider">
+        <div class="divider-line"></div>
+        <div class="divider-pulse"></div>
+    </div>
+
+    <!-- Smart Energy Solutions -->
+    <section class="solutions" id="solutions">
+        <div class="container">
+            <div class="section-header blur-in">
+                <span class="section-tag text-reveal">Solutions</span>
+                <h2 class="section-title split-words">Smart <span class="highlight-text">Energy Solutions</span></h2>
+                <p class="section-description text-reveal">
+                    Comprehensive <span class="underline-reveal">clean energy systems</span> tailored for modern
+                    businesses
+                </p>
+            </div>
+
+            <div class="solutions-grid stagger-grid">
+                <div class="solution-card tilt-card border-trace" data-tilt data-tilt-max="8" data-tilt-speed="400">
+                    <div class="card-inner">
+                        <div class="card-icon-wrapper">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 48 48" fill="none">
+                                    <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2" />
+                                    <path d="M24 12v12l8 4" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3 class="card-title">Real-Time Monitoring</h3>
+                        <p class="card-desc">24/7 intelligent monitoring of your energy systems with AI-powered insights
+                            and predictive maintenance.</p>
+                        <div class="card-line"></div>
+                    </div>
+                    <div class="card-shine"></div>
+                </div>
+
+                <div class="solution-card tilt-card" data-tilt data-tilt-max="8" data-tilt-speed="400">
+                    <div class="card-inner">
+                        <div class="card-icon-wrapper">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 48 48" fill="none">
+                                    <rect x="8" y="20" width="32" height="20" rx="2" stroke="currentColor"
+                                        stroke-width="2" />
+                                    <path d="M16 20V12a8 8 0 1116 0v8" stroke="currentColor" stroke-width="2" />
+                                    <circle cx="24" cy="30" r="3" fill="currentColor" />
+                                </svg>
+                            </div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3 class="card-title">Grid Integration</h3>
+                        <p class="card-desc">Seamless connection to existing power infrastructure with smart load
+                            balancing and peak optimization.</p>
+                        <div class="card-line"></div>
+                    </div>
+                    <div class="card-shine"></div>
+                </div>
+
+                <div class="solution-card tilt-card" data-tilt data-tilt-max="8" data-tilt-speed="400">
+                    <div class="card-inner">
+                        <div class="card-icon-wrapper">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 48 48" fill="none">
+                                    <path d="M24 4L4 20l20 16 20-16L24 4z" stroke="currentColor" stroke-width="2" />
+                                    <path d="M4 28l20 16 20-16" stroke="currentColor" stroke-width="2" />
+                                    <path d="M4 36l20 8 20-8" stroke="currentColor" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3 class="card-title">Scalable Storage</h3>
+                        <p class="card-desc">Advanced battery systems that grow with your business, storing excess
+                            energy for when you need it most.</p>
+                        <div class="card-line"></div>
+                    </div>
+                    <div class="card-shine"></div>
+                </div>
+
+                <div class="solution-card tilt-card" data-tilt data-tilt-max="8" data-tilt-speed="400">
+                    <div class="card-inner">
+                        <div class="card-icon-wrapper">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 48 48" fill="none">
+                                    <path d="M24 4v40M4 24h40" stroke="currentColor" stroke-width="2" />
+                                    <circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="2" />
+                                    <path d="M10 10l28 28M38 10L10 38" stroke="currentColor" stroke-width="2"
+                                        opacity="0.5" />
+                                </svg>
+                            </div>
+                            <div class="icon-glow"></div>
+                        </div>
+                        <h3 class="card-title">Carbon Analytics</h3>
+                        <p class="card-desc">Detailed carbon footprint tracking and reporting to meet sustainability
+                            goals and regulatory requirements.</p>
+                        <div class="card-line"></div>
+                    </div>
+                    <div class="card-shine"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How EcoFlux Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag text-reveal">Process</span>
+                <h2 class="section-title split-words">How EcoFlux Works</h2>
+                <p class="section-description text-reveal">
+                    A seamless journey from assessment to sustainable energy independence
+                </p>
+            </div>
+
+            <div class="process-timeline">
+                <div class="timeline-progress">
+                    <div class="timeline-fill" id="timelineFill"></div>
+                </div>
+
+                <div class="process-step" data-step="1">
+                    <div class="step-marker">
+                        <span class="marker-number">01</span>
+                        <div class="marker-ring"></div>
+                        <div class="marker-pulse"></div>
+                    </div>
+                    <div class="step-content slide-up">
+                        <h3>Energy Assessment</h3>
+                        <p>Our experts analyze your current energy consumption patterns and identify optimization
+                            opportunities.</p>
+                    </div>
+                </div>
+
+                <div class="process-step" data-step="2">
+                    <div class="step-marker">
+                        <span class="marker-number">02</span>
+                        <div class="marker-ring"></div>
+                        <div class="marker-pulse"></div>
+                    </div>
+                    <div class="step-content slide-up">
+                        <h3>Custom Design</h3>
+                        <p>We create a tailored clean energy system designed specifically for your facility and goals.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="process-step" data-step="3">
+                    <div class="step-marker">
+                        <span class="marker-number">03</span>
+                        <div class="marker-ring"></div>
+                        <div class="marker-pulse"></div>
+                    </div>
+                    <div class="step-content slide-up">
+                        <h3>Installation</h3>
+                        <p>Professional installation with minimal disruption to your operations, completed on schedule.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="process-step" data-step="4">
+                    <div class="step-marker">
+                        <span class="marker-number">04</span>
+                        <div class="marker-ring"></div>
+                        <div class="marker-pulse"></div>
+                    </div>
+                    <div class="step-content slide-up">
+                        <h3>Ongoing Support</h3>
+                        <p>Continuous monitoring, maintenance, and optimization to ensure peak performance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Metrics -->
+    <section class="impact" id="impact">
+        <div class="impact-bg-wrapper">
+            <div class="impact-gradient"></div>
+            <div class="impact-particles" id="impactParticles"></div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag text-reveal">Our Impact</span>
+                <h2 class="section-title split-words">Making a Difference</h2>
+                <p class="section-description text-reveal">
+                    Real results from our clean energy solutions worldwide
+                </p>
+            </div>
+
+            <div class="metrics-showcase">
+                <div class="metric-card-large" data-metric="co2">
+                    <div class="metric-visual">
+                        <svg class="metric-circle" viewBox="0 0 200 200">
+                            <circle class="circle-bg" cx="100" cy="100" r="90" />
+                            <circle class="circle-progress" cx="100" cy="100" r="90" data-percent="85" />
+                        </svg>
+                        <div class="metric-icon">🌍</div>
+                    </div>
+                    <div class="metric-info">
+                        <div class="metric-value">
+                            <span class="counter" data-target="2.5" data-decimals="1">0</span>
+                            <span class="metric-suffix">M+</span>
+                        </div>
+                        <div class="metric-label">Tons of CO₂ Reduced</div>
+                        <p class="metric-desc">Equivalent to planting 115 million trees</p>
+                    </div>
+                </div>
+
+                <div class="metrics-grid-small">
+                    <div class="metric-card-small">
+                        <div class="metric-value">
+                            <span class="counter" data-target="500">0</span>
+                            <span class="metric-suffix">+</span>
+                        </div>
+                        <div class="metric-label">Businesses Powered</div>
+                        <div class="metric-mini-bar" data-width="72"></div>
+                    </div>
+
+                    <div class="metric-card-small">
+                        <div class="metric-value">
+                            <span class="counter" data-target="98">0</span>
+                            <span class="metric-suffix">%</span>
+                        </div>
+                        <div class="metric-label">Uptime Guarantee</div>
+                        <div class="metric-mini-bar" data-width="98"></div>
+                    </div>
+
+                    <div class="metric-card-small">
+                        <div class="metric-value">
+                            <span class="counter" data-target="35">0</span>
+                            <span class="metric-suffix">%</span>
+                        </div>
+                        <div class="metric-label">Average Cost Savings</div>
+                        <div class="metric-mini-bar" data-width="65"></div>
+                    </div>
+
+                    <div class="metric-card-small">
+                        <div class="metric-value">
+                            <span class="counter" data-target="24">0</span>
+                            <span class="metric-suffix">/7</span>
+                        </div>
+                        <div class="metric-label">Support Available</div>
+                        <div class="metric-mini-bar" data-width="100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Use Cases -->
+    <section class="use-cases" id="use-cases">
+        <div class="section-bg-video">
+            <video autoplay muted loop playsinline class="bg-video-ambient">
+                <source
+                    src="https://assets.mixkit.co/videos/preview/mixkit-wind-turbine-blades-in-motion-1439-large.mp4"
+                    type="video/mp4">
+            </video>
+            <div class="section-bg-overlay"></div>
+        </div>
+
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag text-reveal">Industries</span>
+                <h2 class="section-title split-words">Powering <span class="highlight-text">Every Industry</span></h2>
+                <p class="section-description text-reveal">
+                    Tailored clean energy solutions that transform how businesses operate
+                </p>
+            </div>
+
+            <div class="use-cases-carousel" id="useCasesCarousel">
+                <div class="carousel-track">
+                    <!-- Manufacturing -->
+                    <div class="use-case-slide" data-industry="manufacturing">
+                        <div class="slide-image image-reveal">
+                            <video autoplay muted loop playsinline class="slide-video">
+                                <source
+                                    src="https://assets.mixkit.co/videos/preview/mixkit-industrial-robot-arm-at-work-4307-large.mp4"
+                                    type="video/mp4">
+                            </video>
+                            <div class="image-gradient"></div>
+                            <div class="slide-icon-badge">
+                                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 40V24l16-12 16 12v16H8z" />
+                                    <path d="M18 40V28h12v12" />
+                                    <circle cx="24" cy="20" r="4" />
+                                </svg>
+                            </div>
+                            <div class="slide-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">40%</span>
+                                    <span class="stat-label">Cost Reduction</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">24/7</span>
+                                    <span class="stat-label">Uptime</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-content">
+                            <span class="slide-tag text-scramble">Manufacturing</span>
+                            <h3 class="slide-title">Industrial Facilities</h3>
+                            <p class="slide-desc">Power heavy machinery and production lines with sustainable energy.
+                                Our smart grid integration ensures zero downtime while reducing operational costs by up
+                                to 40%.</p>
+                            <ul class="slide-features">
+                                <li><span class="feature-icon">⚡</span> High-capacity power systems</li>
+                                <li><span class="feature-icon">🔄</span> Automated load balancing</li>
+                                <li><span class="feature-icon">📊</span> Real-time consumption analytics</li>
+                            </ul>
+                            <a href="#" class="slide-link magnetic btn-elastic" data-strength="15"
+                                data-cursor-text="Explore">
+                                <span>Explore Solution</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Commercial -->
+                    <div class="use-case-slide" data-industry="commercial">
+                        <div class="slide-image office image-reveal">
+                            <video autoplay muted loop playsinline class="slide-video">
+                                <source
+                                    src="https://assets.mixkit.co/videos/preview/mixkit-timelapse-of-a-city-at-night-with-clouds-passing-by-34573-large.mp4"
+                                    type="video/mp4">
+                            </video>
+                            <div class="image-gradient"></div>
+                            <div class="slide-icon-badge">
+                                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="8" y="12" width="32" height="28" rx="2" />
+                                    <path d="M8 20h32M16 12V8M32 12V8" />
+                                    <rect x="14" y="26" width="6" height="6" />
+                                    <rect x="28" y="26" width="6" height="6" />
+                                </svg>
+                            </div>
+                            <div class="slide-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">35%</span>
+                                    <span class="stat-label">Energy Savings</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">Zero</span>
+                                    <span class="stat-label">Carbon Footprint</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-content">
+                            <span class="slide-tag text-scramble">Commercial</span>
+                            <h3 class="slide-title">Office Buildings</h3>
+                            <p class="slide-desc">Transform your workspace into a sustainable powerhouse. Smart energy
+                                management with automated climate control, intelligent lighting, and occupancy-based
+                                optimization.</p>
+                            <ul class="slide-features">
+                                <li><span class="feature-icon">🏢</span> Smart building integration</li>
+                                <li><span class="feature-icon">💡</span> Automated lighting systems</li>
+                                <li><span class="feature-icon">🌡️</span> Climate optimization AI</li>
+                            </ul>
+                            <a href="#" class="slide-link magnetic btn-elastic" data-strength="15"
+                                data-cursor-text="Explore">
+                                <span>Explore Solution</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Retail -->
+                    <div class="use-case-slide" data-industry="retail">
+                        <div class="slide-image retail image-reveal">
+                            <video autoplay muted loop playsinline class="slide-video">
+                                <source
+                                    src="https://assets.mixkit.co/videos/preview/mixkit-interior-of-a-mall-escalators-4629-large.mp4"
+                                    type="video/mp4">
+                            </video>
+                            <div class="image-gradient"></div>
+                            <div class="slide-icon-badge">
+                                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M8 16l4-8h24l4 8" />
+                                    <rect x="8" y="16" width="32" height="24" rx="2" />
+                                    <path d="M20 40v-10h8v10" />
+                                    <circle cx="16" cy="28" r="3" />
+                                    <circle cx="32" cy="28" r="3" />
+                                </svg>
+                            </div>
+                            <div class="slide-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">99.9%</span>
+                                    <span class="stat-label">Reliability</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">50%</span>
+                                    <span class="stat-label">Peak Shaving</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-content">
+                            <span class="slide-tag text-scramble">Retail</span>
+                            <h3 class="slide-title">Shopping Centers</h3>
+                            <p class="slide-desc">Keep your retail operations running smoothly with 24/7 reliable clean
+                                power. Smart peak-hour optimization ensures consistent performance during high-traffic
+                                periods.</p>
+                            <ul class="slide-features">
+                                <li><span class="feature-icon">🛒</span> Peak demand management</li>
+                                <li><span class="feature-icon">❄️</span> Refrigeration optimization</li>
+                                <li><span class="feature-icon">🔌</span> EV charging integration</li>
+                            </ul>
+                            <a href="#" class="slide-link magnetic btn-elastic" data-strength="15"
+                                data-cursor-text="Explore">
+                                <span>Explore Solution</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Technology -->
+                    <div class="use-case-slide" data-industry="technology">
+                        <div class="slide-image data image-reveal">
+                            <video autoplay muted loop playsinline class="slide-video">
+                                <source
+                                    src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-futuristic-devices-99786-large.mp4"
+                                    type="video/mp4">
+                            </video>
+                            <div class="image-gradient"></div>
+                            <div class="slide-icon-badge">
+                                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="8" y="8" width="32" height="10" rx="2" />
+                                    <rect x="8" y="22" width="32" height="10" rx="2" />
+                                    <rect x="8" y="36" width="32" height="6" rx="1" />
+                                    <circle cx="14" cy="13" r="2" fill="currentColor" />
+                                    <circle cx="14" cy="27" r="2" fill="currentColor" />
+                                </svg>
+                            </div>
+                            <div class="slide-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">100%</span>
+                                    <span class="stat-label">Carbon Neutral</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">N+1</span>
+                                    <span class="stat-label">Redundancy</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-content">
+                            <span class="slide-tag text-scramble">Technology</span>
+                            <h3 class="slide-title">Data Centers</h3>
+                            <p class="slide-desc">Power your digital infrastructure with carbon-neutral energy. Our
+                                redundant systems ensure mission-critical operations stay online with zero environmental
+                                impact.</p>
+                            <ul class="slide-features">
+                                <li><span class="feature-icon">🖥️</span> Mission-critical reliability</li>
+                                <li><span class="feature-icon">♻️</span> Green computing certification</li>
+                                <li><span class="feature-icon">🔋</span> UPS battery optimization</li>
+                            </ul>
+                            <a href="#" class="slide-link magnetic btn-elastic" data-strength="15"
+                                data-cursor-text="Explore">
+                                <span>Explore Solution</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Healthcare -->
+                    <div class="use-case-slide" data-industry="healthcare">
+                        <div class="slide-image healthcare image-reveal">
+                            <video autoplay muted loop playsinline class="slide-video">
+                                <source
+                                    src="https://assets.mixkit.co/videos/preview/mixkit-scientist-looking-through-a-microscope-4826-large.mp4"
+                                    type="video/mp4">
+                            </video>
+                            <div class="image-gradient"></div>
+                            <div class="slide-icon-badge">
+                                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="16" y="8" width="16" height="32" rx="2" />
+                                    <path d="M20 16h8M24 12v8" />
+                                    <path d="M8 24h8M32 24h8" />
+                                    <path d="M16 32h16" />
+                                </svg>
+                            </div>
+                            <div class="slide-stats">
+                                <div class="stat-item">
+                                    <span class="stat-value">0ms</span>
+                                    <span class="stat-label">Transfer Time</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value">100%</span>
+                                    <span class="stat-label">Backup Power</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-content">
+                            <span class="slide-tag text-scramble">Healthcare</span>
+                            <h3 class="slide-title">Medical Facilities</h3>
+                            <p class="slide-desc">Protect patients and critical equipment with uninterrupted clean
+                                power. Instant backup systems and hospital-grade reliability for life-saving operations.
+                            </p>
+                            <ul class="slide-features">
+                                <li><span class="feature-icon">🏥</span> Hospital-grade reliability</li>
+                                <li><span class="feature-icon">⚕️</span> Critical equipment priority</li>
+                                <li><span class="feature-icon">🔒</span> Regulatory compliance</li>
+                            </ul>
+                            <a href="#" class="slide-link magnetic btn-elastic" data-strength="15"
+                                data-cursor-text="Explore">
+                                <span>Explore Solution</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-nav">
+                    <button class="carousel-btn prev magnetic" data-strength="20" aria-label="Previous">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <div class="carousel-dots"></div>
+                    <button class="carousel-btn next magnetic" data-strength="20" aria-label="Next">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="contact">
+        <div class="cta-bg-wrapper">
+            <div class="cta-gradient"></div>
+            <div class="cta-mesh"></div>
+            <div class="cta-orb orb-1"></div>
+            <div class="cta-orb orb-2"></div>
+            <div class="cta-orb orb-3"></div>
+        </div>
+
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title split-words">
+                    Ready to Power
+                    <span class="gradient-text">Your Future?</span>
+                </h2>
+                <p class="cta-description text-reveal">
+                    Join hundreds of forward-thinking businesses already making the switch to clean, sustainable energy.
+                    Let's build a greener tomorrow together.
+                </p>
+                <div class="cta-actions stagger-reveal">
+                    <a href="#" class="btn btn-primary glow-btn large magnetic" data-strength="35">
+                        <span class="btn-text">Get Your Free Assessment</span>
+                        <span class="btn-bg"></span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                    <a href="#" class="btn btn-outline large magnetic" data-strength="35">
+                        <span class="btn-text">Talk to an Expert</span>
+                        <span class="btn-border"></span>
+                    </a>
+                </div>
+                <div class="cta-trust">
+                    <span>Trusted by industry leaders</span>
+                    <div class="trust-logos marquee">
+                        <div class="marquee-content">
+                            <div class="trust-logo">TechCorp</div>
+                            <div class="trust-logo">GreenBuild</div>
+                            <div class="trust-logo">FutureMfg</div>
+                            <div class="trust-logo">EcoRetail</div>
+                            <div class="trust-logo">CleanTech</div>
+                            <div class="trust-logo">SolarMax</div>
+                        </div>
+                        <div class="marquee-content" aria-hidden="true">
+                            <div class="trust-logo">TechCorp</div>
+                            <div class="trust-logo">GreenBuild</div>
+                            <div class="trust-logo">FutureMfg</div>
+                            <div class="trust-logo">EcoRetail</div>
+                            <div class="trust-logo">CleanTech</div>
+                            <div class="trust-logo">SolarMax</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo magnetic" data-strength="20">
+                        <span class="logo-icon">⚡</span>
+                        <span class="logo-text">EcoFlux</span>
+                    </a>
+                    <p>Pioneering the future of clean energy solutions for businesses worldwide.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link magnetic" data-strength="10" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link magnetic" data-strength="10" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link magnetic" data-strength="10" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="#">Solar Energy</a></li>
+                        <li><a href="#">Wind Power</a></li>
+                        <li><a href="#">Energy Storage</a></li>
+                        <li><a href="#">Grid Integration</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 EcoFlux. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Settings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
